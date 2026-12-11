@@ -2136,16 +2136,37 @@ $("#sheet").addEventListener("click",e=>{
 });
 $("#sheet").addEventListener("input",e=>{ if(e.target.id==="fr") CK.friend=e.target.value; if(e.target.id==="gift-caption") CK.caption=e.target.value; });
 $("#sheet").addEventListener("change",e=>{ if(e.target.id==="gift-caption-toggle"){CK.captionEnabled=e.target.checked;CK.p=fmt(CK.giftStars*CFG.STARS_RATE+3+(CK.captionEnabled?10:0));drawSheet();} if(e.target.id==="rc"&&e.target.files[0]) upload(e.target.files[0]); });
-async function loadCatalog(){
- try{
-  const j=await (await fetch(CFG.API+"/api/catalog?init_data="+encodeURIComponent(tg?.initData||""),{cache:"no-store"})).json();
-  CFG.IS_OWNER=!!j.is_owner;
-  if(j.categories) CFG.CATEGORIES={...CFG.CATEGORIES,...j.categories};
-  if(j.stars_rate) CFG.STARS_RATE=j.stars_rate; if(j.ton_rate) CFG.TON_RATE=j.ton_rate; if(j.ton_sell) CFG.TON_SELL=j.ton_sell;
-  if(j.premium) CFG.PREMIUM=Object.fromEntries(Object.entries(j.premium).filter(([,p])=>p>0));
-  if(j.nft) CFG.NFT=j.nft; if(j.tg) CFG.TG=j.tg; if(j.coder) CFG.CODER=j.coder; if(j.banks?.length) CFG.BK=j.banks;
-  render();
- }catch(e){}
+let CATALOG_LOADING=null,CATALOG_LOADED_AT=0;
+async function loadCatalog(force=false){
+ if(CATALOG_LOADING)return CATALOG_LOADING;
+ if(!force&&CATALOG_LOADED_AT&&Date.now()-CATALOG_LOADED_AT<30000)return;
+ CATALOG_LOADING=(async()=>{
+  let lastError=null;
+  for(let attempt=0;attempt<3;attempt++){
+   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),9000);
+   try{
+    const r=await fetch(CFG.API+"/api/catalog?init_data="+encodeURIComponent(tg?.initData||""),{cache:"no-store",headers:{"Accept":"application/json"},signal:ac.signal});
+    if(!r.ok)throw new Error("Каталог: HTTP "+r.status);
+    const j=await r.json();
+    if(!j||typeof j!=="object"||Array.isArray(j))throw new Error("Сервер повернув некоректний каталог");
+    CFG.IS_OWNER=!!j.is_owner;
+    if(j.categories) CFG.CATEGORIES={...CFG.CATEGORIES,...j.categories};
+    if(j.stars_rate) CFG.STARS_RATE=j.stars_rate; if(j.ton_rate) CFG.TON_RATE=j.ton_rate; if(j.ton_sell) CFG.TON_SELL=j.ton_sell;
+    if(j.premium) CFG.PREMIUM=Object.fromEntries(Object.entries(j.premium).filter(([,p])=>p>0));
+    if(j.nft) CFG.NFT=j.nft; if(j.tg) CFG.TG=j.tg; if(j.coder) CFG.CODER=j.coder; if(j.banks?.length) CFG.BK=j.banks;
+    CATALOG_LOADED_AT=Date.now();
+    if($("#app")&&!$("#access-gate")?.classList.contains("on"))render();
+    return j;
+   }catch(e){
+    lastError=e;
+    console.warn("WANEIRU catalog attempt "+(attempt+1)+":",e);
+    if(attempt<2)await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));
+   }finally{clearTimeout(timer)}
+  }
+  if(!CATALOG_LOADED_AT)console.error("WANEIRU catalog unavailable:",lastError);
+  return null;
+ })().finally(()=>{CATALOG_LOADING=null});
+ return CATALOG_LOADING;
 }
 
 /* Main page renderer and navigation recovery */
@@ -2465,6 +2486,14 @@ function bootRecovery(reason){
 window.addEventListener("error",e=>{if(e.error)bootRecovery(e.message||e.error.message||"Ошибка JavaScript")});
 window.addEventListener("unhandledrejection",e=>bootRecovery(e.reason?.message||String(e.reason||"Ошибка загрузки")));
 document.addEventListener("click",e=>{if(e.target.closest("#boot-retry"))location.reload()});
+let CATALOG_REFRESH_TIMER=0;
+function refreshCatalogWhenVisible(){
+ if(document.visibilityState!=="visible")return;
+ if(!CATALOG_LOADED_AT||Date.now()-CATALOG_LOADED_AT>30000)loadCatalog(true);
+}
+document.addEventListener("visibilitychange",refreshCatalogWhenVisible);
+window.addEventListener("pageshow",refreshCatalogWhenVisible);
+
 (async function boot(){
  // Стартуем интерфейс сразу, а настройки владельца и доступ проверяем параллельно.
  try{$("#app").style.display="";$("#nav").style.display="";applyTheme();render()}catch(e){bootRecovery(e.message);return}
