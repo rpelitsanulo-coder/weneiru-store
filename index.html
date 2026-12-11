@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
@@ -241,7 +241,7 @@ textarea{background:rgba(255,255,255,.06);border:1px solid rgba(212,160,255,.22)
 /* ===== повноекранна заставка ===== */
 #splash{background:radial-gradient(130% 80% at 50% 30%,#671aa8 0%,#3f0b66 42%,#1b042c 100%)}
 body.summer #splash{background:linear-gradient(180deg,#9838ff 0%,#bc7fff 38%,#a23dff 62%,#a23dff 100%)}
-/* ===== літня сторінка «Заробіток» ===== */
+/* ===== літня сторінка «Заработок» ===== */
 #app::before{content:"";display:block;height:var(--sat,0px)}
 .plus .pl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1}
 .plus .pl b{font-size:22px;filter:drop-shadow(0 2px 6px rgba(148,32,255,.6))}
@@ -1134,12 +1134,12 @@ const CFG = {
   IS_OWNER: false,
   CATEGORIES: {stars:true,ton:true,premium:true,nft:true,tg_number:true,coder:true}
 };const DEF = {
-  brand_name:"WANEIRU", brand_sub:"STORE", hero_1:"Що сьогодні", hero_2:"купуємо?", hero_sub:"Обери розділ",
+  brand_name:"WANEIRU", brand_sub:"STORE", hero_1:"Что сегодня", hero_2:"покупаем?", hero_sub:"Выберите раздел",
   splash_on:true, splash_once:false, splash_sec:4, splash_skip:true, skip_text:"Пропустити",
   santa_on:true, santa_fly:2.7, santa_size:280, santa_glasses:true, santa_trail:true, santa_home:true, santa_every:45, santa_y:13,
   summer_on:true, snow_on:true, snow_count:70, garland_on:true, accent:"#9b5de5", bg_top:"#251030", bg_mid:"#1a0b22",
   c1_on:true, c1_title:"Telegram|Товари", c1_sub:"Stars, подарунки, Premium та Gram", c1_tags:"STARS,GIFTS,PREMIUM,Gram",
-  ref_on:true, ref_title:"Заробіток", c2_on:true, c2_title:"Номери|та акаунти", c2_sub:"Номери в наявності, видача одразу", c2_tags:"TELEGRAM,НОМЕРИ", c2_codes:"+880,+380,+7,+1",
+  ref_on:true, ref_title:"Заработок", c2_on:true, c2_title:"Номери|та акаунти", c2_sub:"Номери в наявності, видача одразу", c2_tags:"TELEGRAM,НОМЕРИ", c2_codes:"+880,+380,+7,+1",
   c3_on:true, c3_title:"NFT|Маркет", c3_sub:"Купити / продати", c3_tags:"",
   c4_on:true, c4_title:"Кодер", c4_sub:"Боти та сайти", c4_tags:""
 };
@@ -1178,11 +1178,11 @@ const IC = {
 };
 
 const NAV = [
- ["gift","Відгуки",'<path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/>'],
- ["plus","Заробіток",'<path d="M12 2.5l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.1l6.2-.9z"/>'],
+ ["gift","Отзывы",'<path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/>'],
+ ["plus","Заработок",'<path d="M12 2.5l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.1l6.2-.9z"/>'],
  ["home","Головна",'<path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/>'],
- ["help","Підтримка",'<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/>'],
- ["me","Профіль",'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']
+ ["help","Поддержка",'<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/>'],
+ ["me","Профиль",'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']
 ];
 let view = "home";
 let ADMIN_DATA=null, ADMIN_BUSY=false;
@@ -1397,8 +1397,8 @@ function home(){
  more.push(bmRow("mini ad-card","Реклама","Від 100 грн · розсилка та канали",BMI.ad,"advertising"));
   const avatar=user.photo_url?`<img class="bm-ava" src="${esc(user.photo_url)}" alt="">`:`<span class="bm-ava bm-ava-fallback">${esc((user.first_name||"W").slice(0,1).toUpperCase())}</span>`;
   const nick=user.username?"@"+esc(user.username):esc(user.first_name||"Користувач");
-  return `<div class="bm-top"><button class="bm-profile" data-me aria-label="Відкрити профіль">${avatar}<span class="bm-name"><b>${nick}</b><small>Мій профіль</small></span></button></div>
-<div class="bm-hero"><svg class="bm-hero-svg" viewBox="0 0 1898 829" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Що сьогодні купуємо?">
+  return `<div class="bm-top"><button class="bm-profile" data-me aria-label="Открыть профиль">${avatar}<span class="bm-name"><b>${nick}</b><small>Мой профиль</small></span></button></div>
+<div class="bm-hero"><svg class="bm-hero-svg" viewBox="0 0 1898 829" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Что сегодня покупаем?">
 <defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ad63ff"/><stop offset=".55" stop-color="#952aff"/><stop offset="1" stop-color="#8716f0"/></linearGradient>
 <filter id="hs" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#1b0030" flood-opacity=".75"/></filter></defs>
 <defs><radialGradient id="hbg1" cx="82%" cy="22%" r="80%"><stop offset="0" stop-color="#903fb8"/><stop offset=".55" stop-color="#2a1647"/><stop offset="1" stop-color="#150b26"/></radialGradient>
@@ -1413,9 +1413,9 @@ function home(){
 <rect x="1310" y="320" width="340" height="330" rx="56" fill="url(#hbag)"/>
 <text x="1480" y="560" text-anchor="middle" font-family="Nunito,Manrope,system-ui,sans-serif" font-weight="900" font-size="215" fill="#ffffff">W</text>
 <g font-family="Nunito,'Arial Rounded MT Bold','SF Pro Rounded',system-ui,sans-serif" font-weight="900" filter="url(#hs)">
-<text x="118" y="312" font-size="182" fill="#ffffff" textLength="947" lengthAdjust="spacingAndGlyphs">Що сьогодні</text>
-<text x="124" y="468" font-size="190" fill="url(#hb)" textLength="850" lengthAdjust="spacingAndGlyphs">купуємо?</text></g>
-<text x="397" y="572" font-family="Nunito,'Arial Rounded MT Bold',system-ui,sans-serif" font-weight="800" font-size="80" fill="#d8a9ff" textLength="533" lengthAdjust="spacingAndGlyphs">Обери розділ ↓</text>
+<text x="118" y="312" font-size="182" fill="#ffffff" textLength="947" lengthAdjust="spacingAndGlyphs">Что сегодня</text>
+<text x="124" y="468" font-size="190" fill="url(#hb)" textLength="850" lengthAdjust="spacingAndGlyphs">покупаем?</text></g>
+<text x="397" y="572" font-family="Nunito,'Arial Rounded MT Bold',system-ui,sans-serif" font-weight="800" font-size="80" fill="#d8a9ff" textLength="533" lengthAdjust="spacingAndGlyphs">Выберите раздел ↓</text>
 </svg></div>
  <div class="bm-list">${rows.join("")}</div>
  ${duo.length?`<div class="bm-duo" style="margin-top:14px">${duo.join("")}</div>`:""}
@@ -1429,7 +1429,7 @@ function renderNav(){
   home:'<path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/>',
   me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
   admin:'<path d="M12 3l8 4v5c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/>'};
- const items=[["gift","Відгуки"],(MAR_ON?["marathon","Марафон"]:["stars","Зірки"]),["home","Головна"],["me","Профіль"]];
+ const items=[["gift","Отзывы"],(MAR_ON?["marathon","Марафон"]:["stars","Зірки"]),["home","Головна"],["me","Профиль"]];
  if(CFG.IS_OWNER) items.push(["admin","Адмін"]);
  $("#nav").innerHTML=items.map(([k,l])=>`<button data-k="${k}" class="${view===k?"on":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${k==="gift"?'<path d="M4 5.5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3v-3H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M8 11h8M8 14h5"/>':I[k]}</svg><span>${l}</span></button>`).join("");
  $("#nav").onclick=e=>{const b=e.target.closest("button"); if(b) nav(b.dataset.k)};
@@ -1445,7 +1445,7 @@ function goodsView(){
  tiles.push(tile("c-code","Продай свої зірки","Від 300 Stars · виплата в грн",IC.starsSell,false,"starssell"));
 
 
- return head("Telegram Товари")+(tiles.length?'<div class="bm-list">'+tiles.join("")+'</div>':'<div class="empty">Зараз товари тимчасово недоступні.</div>');
+ return head("Telegram Товари")+(tiles.length?'<div class="bm-list">'+tiles.join("")+'</div>':'<div class="empty">Сейчас товары временно недоступны.</div>');
 }
 const head = t => `<div class="head"><button data-back aria-label="Назад">‹</button><h2>${t}</h2></div>`;
 
@@ -1454,52 +1454,52 @@ let starsWho = "self";
 function starsView(){
  const packs=[50,100,250,500,1000,2500,3300,5000,10000];
  return head("Купити Stars")+`<section class="shop-hero stars-hero">
-   <div class="shop-kicker">✦ TELEGRAM STARS</div><div class="shop-hero-title">Скільки зірок?</div>
-   <p>Оберіть готовий пакет або введіть власну кількість</p>
+   <div class="shop-kicker">✦ TELEGRAM STARS</div><div class="shop-hero-title">Сколько звёзд?</div>
+   <p>Выберите готовый пакет или введите своё количество</p>
    <div class="shop-rate">1 ⭐ = ${fmt(CFG.STARS_RATE)} ₴ · від 50 Stars</div>
    <span class="shop-orbit orbit-one">✦</span><span class="shop-orbit orbit-two">✧</span>
   </section>
-  <section class="shop-step"><div class="shop-step-title"><span>1</span><b>Скільки зірок</b></div>
+  <section class="shop-step"><div class="shop-step-title"><span>1</span><b>Сколько звёзд</b></div>
    <div class="star-pack-grid">${packs.map(n=>`<button class="star-pack ${stars===n?"selected":""}" data-s="${n}">
     <b>${n.toLocaleString("uk-UA")} <i>✦</i></b><small>${fmt(n*CFG.STARS_RATE)} ₴</small></button>`).join("")}</div>
    <label class="custom-amount"><span>✎</span><input type="number" id="sn" inputmode="numeric" min="50" value="${stars}" placeholder="Своє число Stars"></label>
   </section>
-  <section class="shop-step"><div class="shop-step-title"><span>2</span><b>Кому надіслати?</b></div>
+  <section class="shop-step"><div class="shop-step-title"><span>2</span><b>Кому отправить?</b></div>
    <div class="shop-recipient-grid">
-    <button class="shop-recipient ${starsWho==="self"?"selected":""}" data-star-who="self"><span class="recipient-avatar">⭐</span><span><b>Собі</b><small>${user.username?"@"+esc(user.username):"На свій акаунт"}</small></span></button>
+    <button class="shop-recipient ${starsWho==="self"?"selected":""}" data-star-who="self"><span class="recipient-avatar">⭐</span><span><b>Собі</b><small>${user.username?"@"+esc(user.username):"На свой аккаунт"}</small></span></button>
     <button class="shop-recipient ${starsWho==="friend"?"selected":""}" data-star-who="friend"><span class="recipient-avatar">🎁</span><span><b>Другу</b><small>За @username</small></span></button>
-    <button class="shop-recipient ${starsWho==="balance"?"selected":""}" data-star-who="balance"><span class="recipient-avatar">🎮</span><span><b>На баланс</b><small>Для ігор і виводу</small></span></button>
+    <button class="shop-recipient ${starsWho==="balance"?"selected":""}" data-star-who="balance"><span class="recipient-avatar">🎮</span><span><b>На баланс</b><small>Для игр и вывода</small></span></button>
    </div>
   </section>
   <section class="shop-total"><div><small>До оплати</small><b id="sp">${fmt(stars*CFG.STARS_RATE)} ₴</b></div>
    <button class="shop-primary" id="pay">Продовжити <span>→</span></button>
   </section>
-  <div class="shop-note">Після продовження оберіть спосіб оплати.</div>`;
+  <div class="shop-note">После продолжения выберите способ оплаты.</div>`;
 }
 let tonMode="buy";
 function tonView(){
  const buy=Math.round((+FM.ton||0)*CFG.TON_RATE*100)/100, sell=Math.round((+FM.sellTon||0)*CFG.TON_SELL*100)/100;
  const packs=[0.5,1,2,5,10];
  const tabs='<div class="ton-mode-tabs"><button type="button" data-ton-mode="buy" class="'+(tonMode==="buy"?"active":"")+'">Купити Gram</button><button type="button" data-ton-mode="sell" class="'+(tonMode==="sell"?"active":"")+'">Продати Gram</button></div>';
- const buyForm=`<section class="shop-step"><div class="shop-step-title"><span>1</span><b>Скільки Gram?</b></div>
+ const buyForm=`<section class="shop-step"><div class="shop-step-title"><span>1</span><b>Сколько Gram?</b></div>
    <div class="star-pack-grid ton-pack-grid">${packs.map(n=>`<button class="star-pack ton-pack ${+FM.ton===n?"selected":""}" data-ton-amount="${n}"><b>${n} Gram</b><small>${fmt(n*CFG.TON_RATE)} ₴</small></button>`).join("")}</div>
-   <label class="shop-field-label">Або введіть свою кількість</label>
+   <label class="shop-field-label">Или введите своё количество</label>
    <input class="shop-input" type="number" inputmode="decimal" step="0.01" min="0.25" data-f="ton" placeholder="Від 0.25 Gram" value="${esc(FM.ton)}">
   </section>
-  <section class="shop-step"><div class="shop-step-title"><span>2</span><b>Куди надіслати?</b></div>
+  <section class="shop-step"><div class="shop-step-title"><span>2</span><b>Куда отправить?</b></div>
    <section class="ton-panel"><label class="shop-field-label">Ваша Gram-адреса</label>
    <input class="shop-input" type="text" data-f="wallet" placeholder="EQ… / UQ…" autocapitalize="off" autocomplete="off" value="${esc(FM.wallet)}">
-   <div class="shop-note">Вкажіть лише публічну адресу. Не надсилайте seed-фразу чи приватний ключ.</div>
+   <div class="shop-note">Укажите только публичный адрес. Не отправляйте seed-фразу или приватный ключ.</div>
    <div class="shop-total ton-total"><div><small>До оплати</small><b data-calc="buy">${fmt(buy)} ₴</b></div><button class="shop-primary ton-primary" data-act="tonbuy">Продовжити →</button></div></section>
   </section>`;
  const sellForm=`<section class="ton-panel ton-sell-panel">
    <div class="ton-panel-head"><span class="ton-symbol sell-symbol">↗</span><div><b>Продати Gram</b><small>Залиште заявку на продаж</small></div><em>SELL</em></div>
    <div class="ton-rate-line"><span>Виплата за 1 Gram</span><b>${fmt(CFG.TON_SELL)} ₴</b></div>
-   <label class="shop-field-label">Скільки Gram продаєте</label>
+   <label class="shop-field-label">Сколько Gram продаёте</label>
    <input class="shop-input" type="number" inputmode="decimal" step="0.01" min="0.25" data-f="sellTon" placeholder="Від 0.25 Gram" value="${esc(FM.sellTon)}">
    <label class="shop-field-label">Картка або банк для виплати</label>
    <input class="shop-input" type="text" data-f="sellDet" placeholder="Реквізити для виплати" autocomplete="off" value="${esc(FM.sellDet)}">
-   <div class="shop-total ton-total"><div><small>Орієнтовно отримаєте</small><b data-calc="sell">${fmt(sell)} ₴</b></div><button class="shop-primary sell-primary" data-act="tonsell">Надіслати →</button></div>
+   <div class="shop-total ton-total"><div><small>Примерно получите</small><b data-calc="sell">${fmt(sell)} ₴</b></div><button class="shop-primary sell-primary" data-act="tonsell">Отправить →</button></div>
   </section>`;
  return head("Gram")+tabs+`<section class="shop-hero ton-hero">
    <div class="shop-kicker">◇ THE OPEN NETWORK</div><div class="shop-hero-title">${tonMode==="buy"?"Купити Gram":"Продати Gram"}</div>
@@ -1512,19 +1512,19 @@ function premView(){
  const L={1:"1 місяць",3:"3 місяці",6:"6 місяців",12:"12 місяців"};
  const price=+CFG.PREMIUM[premiumMonths]||0, monthly=Math.round(price/premiumMonths*100)/100;
  return head("Telegram Premium")+`<section class="shop-hero premium-hero">
-   <div class="shop-kicker">✧ TELEGRAM PREMIUM</div><div class="shop-hero-title">Більше можливостей</div>
-   <p>Оберіть термін підписки та отримувача</p>
-   <div class="shop-rate">Офіційний Telegram Premium</div><span class="premium-crown">♛</span><span class="premium-glow"></span>
+   <div class="shop-kicker">✧ TELEGRAM PREMIUM</div><div class="shop-hero-title">Больше возможностей</div>
+   <p>Выберите срок подписки и получателя</p>
+   <div class="shop-rate">Официальный Telegram Premium</div><span class="premium-crown">♛</span><span class="premium-glow"></span>
   </section>
-  <section class="shop-step"><div class="shop-step-title"><span>1</span><b>Термін підписки</b></div>
+  <section class="shop-step"><div class="shop-step-title"><span>1</span><b>Срок подписки</b></div>
    <div class="premium-grid">${Object.entries(CFG.PREMIUM).map(([m,p])=>`<button class="premium-pack ${+m===premiumMonths?"selected":""}" data-prem-month="${m}">
       <span class="premium-pack-icon">✦</span><b>${L[m]}</b><strong>${fmt(p)} ₴</strong>
-      <small>${fmt(Math.round((p/(+m))*100)/100)} ₴ / місяць</small>${+m===12?'<i class="premium-best">НАЙВИГІДНІШЕ</i>':""}
+      <small>${fmt(Math.round((p/(+m))*100)/100)} ₴ / місяць</small>${+m===12?'<i class="premium-best">ВЫГОДНО</i>':""}
      </button>`).join("")}</div>
   </section>
-  <section class="shop-step"><div class="shop-step-title"><span>2</span><b>Для кого підписка?</b></div>
+  <section class="shop-step"><div class="shop-step-title"><span>2</span><b>Для кого подписка?</b></div>
    <div class="shop-recipient-grid">
-    <button class="shop-recipient ${premiumWho==="self"?"selected":""}" data-prem-who="self"><span class="recipient-avatar">👤</span><span><b>Собі</b><small>${user.username?"@"+esc(user.username):"На свій акаунт"}</small></span></button>
+    <button class="shop-recipient ${premiumWho==="self"?"selected":""}" data-prem-who="self"><span class="recipient-avatar">👤</span><span><b>Собі</b><small>${user.username?"@"+esc(user.username):"На свой аккаунт"}</small></span></button>
     <button class="shop-recipient ${premiumWho==="friend"?"selected":""}" data-prem-who="friend"><span class="recipient-avatar">🎁</span><span><b>Другу</b><small>За @username</small></span></button>
    </div>
   </section>
@@ -1568,8 +1568,8 @@ function catalog(kind){
  <div class="chips">${[["new","Нові"],["cheap","Дешеві"],["exp","Дорогі"]].map(([k,l])=>`<button class="ch ${f.sort===k?"on":""}" data-sort="${k}">${l}</button>`).join("")}
  ${caps.map(([v,l])=>`<button class="ch ${f.max===v?"on":""}" data-max="${v}">${l} грн</button>`).join("")}</div>`+
  (rows.length?(kind==="nft"?`<div class="nft-market-grid">${rows.map(i=>nftMarketCard(i,ic)).join("")}</div>`:`<div class="tg-number-grid">${rows.map(i=>tgNumberCard(i)).join("")}</div>`)
-  :`<div class="empty">Нічого не знайдено. Змініть пошук або ціну.</div>`)+
- (kind==="nft"?`<button class="cta alt" data-go="nftsell" style="margin-top:6px">Продати свій NFT</button>`:"");
+  :`<div class="empty">Ничего не найдено. Измените поиск или цену.</div>`)+
+ (kind==="nft"?`<button class="cta alt" data-go="nftsell" style="margin-top:6px">Продать свой NFT</button>`:"");
 }
 function codeView(){
  const services=Array.isArray(CFG.CODER)?CFG.CODER:[];
@@ -1583,7 +1583,7 @@ function codeView(){
    <span class="coder-card-top"><span class="coder-service-icon">${icon}</span><span class="coder-card-arrow">↗</span></span>
    <span class="coder-service-name">${esc(name)}</span>
    <span class="coder-service-desc">${esc(desc)}</span>
-   <span class="coder-card-bottom"><span class="coder-price-label">Вартість послуги</span><b>${fmt(price)} <small>грн</small></b></span>
+   <span class="coder-card-bottom"><span class="coder-price-label">Стоимость услуги</span><b>${fmt(price)} <small>грн</small></b></span>
   </button>`;
  }).join("");
  return head("Послуги кодера")+`
@@ -1591,17 +1591,17 @@ function codeView(){
    <div class="coder-hero-orbit coder-orbit-one"></div><div class="coder-hero-orbit coder-orbit-two"></div>
    <div class="coder-hero-kicker"><span></span> WANEIRU DIGITAL STUDIO</div>
    <div class="coder-hero-title">Ідея. Код.<br><em>Готовий результат.</em></div>
-   <p>Розробка цифрових рішень, які працюють саме так, як потрібно тобі.</p>
-   <div class="coder-hero-foot"><span>✦ Індивідуальний підхід</span><span>✦ Підтримка на зв’язку</span></div>
+   <p>Разработка цифровых решений, которые работают именно так, как нужно вам.</p>
+   <div class="coder-hero-foot"><span>✦ Индивидуальный подход</span><span>✦ Поддержка на связи</span></div>
    <div class="coder-hero-mark">&lt;/&gt;</div>
   </section>
   <div class="coder-section-head"><div><span>ЩО МОЖЕМО ЗРОБИТИ</span><b>Послуги та розробка</b></div><i>${services.length} позицій</i></div>
-  ${cards?'<div class="coder-services-grid">'+cards+'</div>':`<div class="coder-empty"><span>✦</span><b>Маєш власну ідею?</b><p>Опиши завдання — обговоримо формат і вартість розробки.</p></div>`}
+  ${cards?'<div class="coder-services-grid">'+cards+'</div>':`<div class="coder-empty"><span>✦</span><b>Есть собственная идея?</b><p>Опишите задачу — обсудим формат и стоимость разработки.</p></div>`}
   <section class="coder-contact">
-   <div class="coder-contact-icon">✉</div><div class="coder-contact-copy"><b>Є нестандартне завдання?</b><span>Розкажи, що потрібно реалізувати — підберемо найкраще рішення.</span></div>
+   <div class="coder-contact-icon">✉</div><div class="coder-contact-copy"><b>Есть нестандартная задача?</b><span>Расскажите, что нужно реализовать — подберём лучшее решение.</span></div>
    <button class="coder-contact-button" data-coder-contact>Написати <span>→</span></button>
   </section>
-  <div class="coder-note">Кожен проєкт обговорюється індивідуально · WANEIRU</div>`;
+  <div class="coder-note">Каждый проект обсуждается индивидуально · WANEIRU</div>`;
 }
 
 const DESIGN_SERVICES=[
@@ -1619,23 +1619,23 @@ function designView(){
  return head("Дизайн та монтаж")+ `
   <section class="shop-hero" style="margin-bottom:14px">
    <div class="shop-kicker">WANEIRU DIGITAL SERVICES</div>
-   <div class="shop-hero-title">Твоя ідея — наш дизайн ✦</div>
+   <div class="shop-hero-title">Ваша идея — наш дизайн ✦</div>
    <p>Обери послугу, опиши завдання та додай матеріали. Після оплати ми підготуємо результат і надішлемо його тобі прямо в Telegram.</p>
    <div class="shop-rate">Готовий результат у чаті бота · Ручна перевірка кожного замовлення</div>
   </section>
-  <div class="lbl">ОБЕРИ ПОТРІБНУ ПОСЛУГУ</div>
+  <div class="lbl">ВЫБЕРИТЕ НУЖНУЮ УСЛУГУ</div>
   ${cards}
   ${chosen?`<section class="box" style="margin-top:14px">
    <div class="lbl">ОФОРМЛЕННЯ ЗАМОВЛЕННЯ</div>
    <b>${esc(chosen.name)}</b>
    <div class="sum"><span class="lbl" style="margin:0">До оплати</span><b>${chosen.price} грн</b></div>
-   <label class="lbl" for="design-brief">Опиши, що саме потрібно зробити</label>
+   <label class="lbl" for="design-brief">Опишите, что именно нужно сделать</label>
    <textarea id="design-brief" rows="4" maxlength="1500" placeholder="${esc(chosen.brief)}"></textarea>
-   <label class="lbl" for="design-material">Посилання на матеріали</label>
+   <label class="lbl" for="design-material">Ссылки на материалы</label>
    <input type="text" id="design-material" maxlength="500" placeholder="${esc(chosen.material)}">
    <button class="cta" data-design-submit="${chosen.id}">Перейти до оплати · ${chosen.price} грн</button>
    <div class="shop-note" style="margin-top:10px">Після оплати заявка надійде адміністратору. Готовий файл буде надіслано в цей бот.</div>
-  </section>`: `<div class="box"><div class="lbl">Як це працює?</div><b>1.</b> Обираєш послугу<br><b>2.</b> Описуєш побажання та додаєш матеріали<br><b>3.</b> Оплачуєш і надсилаєш квитанцію<br><b>4.</b> Отримуєш готовий результат у чаті бота</div>`}
+  </section>`: `<div class="box"><div class="lbl">Как это работает?</div><b>1.</b> Выбираете услугу<br><b>2.</b> Описываете пожелания и добавляете материалы<br><b>3.</b> Оплачиваете и отправляете квитанцию<br><b>4.</b> Получаете готовый результат в чате бота</div>`}
   <div class="shop-note" style="text-align:center;margin:10px 4px 4px">WANEIRU STORE · DIGITAL SERVICES</div>`;
 }
 
@@ -1650,12 +1650,12 @@ function loadProfile(){
  api("/api/profile",{}).then(j=>{PROF=j;if(view==="me")render()}).catch(()=>{PROF="err";if(view==="me")render()});
 }
 function profBlock(){
- if(PROF==="load"||PROF===null) return `<div class="box"><div class="lbl">Завантаження історії…</div></div>`;
- if(PROF==="err") return `<div class="box"><div class="lbl">Історію покупок видно лише при відкритті через Telegram.</div></div>`;
+ if(PROF==="load"||PROF===null) return `<div class="box"><div class="lbl">Загрузка истории…</div></div>`;
+ if(PROF==="err") return `<div class="box"><div class="lbl">История покупок доступна только при открытии через Telegram.</div></div>`;
  const P=PROF, st=(n,l)=>`<div class="stt"><b>${n}</b><span>${l}</span></div>`;
- const hist=P.history.length?P.history.map(h=>`<div class="hrow"><div><b>${esc(h.t)} · ${esc(h.q)}</b><small>№${h.id} · ${esc(h.d)}</small></div><div class="hr2"><b>${h.a?fmt(h.a)+" грн":"—"}</b><span class="stg ${h.tone}">${esc(h.s)}</span></div></div>`).join(""):`<div class="lbl" style="margin:0">Покупок поки немає</div>`;
+ const hist=P.history.length?P.history.map(h=>`<div class="hrow"><div><b>${esc(h.t)} · ${esc(h.q)}</b><small>№${h.id} · ${esc(h.d)}</small></div><div class="hr2"><b>${h.a?fmt(h.a)+" грн":"—"}</b><span class="stg ${h.tone}">${esc(h.s)}</span></div></div>`).join(""):`<div class="lbl" style="margin:0">Покупок пока нет</div>`;
  return `<div class="stats">${st(fmt(P.spent)+" грн","Витрачено")}${st(P.done,"Виконаних замовлень")}${st(P.active,"В обробці")}${st(P.stars,"Stars куплено")}${st(fmt(P.avg)+" грн","Середній чек")}${st(P.invited,"Запрошено друзів")}</div>
- <div class="box"><div class="lbl">Історія покупок</div>${hist}</div>`;
+ <div class="box"><div class="lbl">История покупок</div>${hist}</div>`;
 }
 
 function advertisingView(){
@@ -1671,11 +1671,11 @@ function meView(){
  const uid=user.id?String(user.id):"—";
  const avatar=user.photo_url?'<img src="'+esc(user.photo_url)+'" alt="">':esc((user.first_name||"W").slice(0,1).toUpperCase());
  const since=PROF&&PROF.since?'<small>З нами з '+esc(PROF.since)+'</small>':"";
- return head("Профіль")+
+ return head("Профиль")+
  '<section class="profile-hero"><div class="profile-identity"><div class="profile-avatar">'+avatar+'</div><div class="profile-who"><b>'+esc(user.first_name||"Користувач")+'</b><span>'+uname+'</span><small>ID '+esc(uid)+'</small>'+since+'</div></div></section>'+
  '<div class="profile-section-title">Статистика</div>'+profBlock()+
- '<section class="profile-support"><div class="profile-support-icon">?</div><div class="profile-support-copy"><b>Потрібна допомога?</b><span>Підтримка, статуси замовлень та корисна інформація</span></div><button class="profile-support-btn" data-go="help">›</button></section>'+
- '<div class="profile-footnote">WANEIRU STORE · Історія покупок і замовлень</div>';
+ '<section class="profile-support"><div class="profile-support-icon">?</div><div class="profile-support-copy"><b>Нужна помощь?</b><span>Поддержка, статусы заказов и полезная информация</span></div><button class="profile-support-btn" data-go="help">›</button></section>'+
+ '<div class="profile-footnote">WANEIRU STORE · История покупок і замовлень</div>';
 }
 $("#app").addEventListener("input",e=>{
  if(e.target.id==="sn"){stars=Math.max(0,+e.target.value||0);$("#sp").textContent=fmt(stars*CFG.STARS_RATE)+" ₴"}
@@ -1746,7 +1746,7 @@ function adminView(){
  const sellPaid=sellRows.filter(function(x){return x.status==="paid";}).reduce(function(a,x){return a+x.payout;},0);
  const sellPending=sellRows.filter(function(x){return x.status==="received";}).reduce(function(a,x){return a+x.payout;},0);
  const sellSummary='<div class="admin-muted" style="margin:8px 0 12px">Угод: '+sellRows.length+' · Передано: '+fmt(sellTotalSent)+' ⭐ · Зараховано: '+fmt(sellTotalReceived)+' ⭐ · Виплачено: '+fmt(sellPaid)+' грн · Очікує виплати: '+fmt(sellPending)+' грн. Це окремий облік викупу Stars, не прибуток магазину.</div>';
- return head("Адмін-панель")+'<div class="admin-wrap"><div class="admin-section"><div class="admin-item-head"><h3>01 · Фінансова статистика</h3><button class="admin-action ghost" style="width:auto" data-admin-refresh>Оновити</button></div>'+period+'<div class="admin-stats">'+statHtml+'</div><div class="admin-muted">Чистий заробіток = оборот мінус собівартість товарів. Для товарів із невказаною закупівлею цифра може бути завищена.</div></div>'+'<div class="admin-section"><h3>02 · Прибуток за послугами</h3><div class="admin-muted">Монтаж і буст не потребують закупівлі товару: собівартість рахується як 0 грн, а чистий прибуток дорівнює сумі замовлення. Якщо для послуги є витрати — вони враховуються з картки замовлення.</div>'+serviceRows+'</div>'+techPanel+categoryPanel+'<div class="admin-section"><h3>04 · Собівартість і закупівлі</h3><div class="admin-muted">Початкові значення: Stars — 0,70 грн за 1 Star; Gram — 48 грн за 1 Gram; Premium — на 35 грн дешевше за 1 місяць і на 50 грн для інших термінів. Можна змінити будь-коли.</div><div class="admin-fields">'+costs+'</div><button class="admin-action" data-admin-save-costs>Зберегти собівартість</button></div>'+catalog+'<div class="admin-section"><h3>08 · Ціни продажу та налаштування</h3><div class="admin-fields">'+settings+'</div><button class="admin-action" data-admin-save>Зберегти налаштування</button></div><div class="admin-section"><h3>09 · Замовлення за період</h3>'+orders+'</div><div class="admin-section"><h3>10 · Продаж Stars користувачами</h3><div class="admin-muted">Комісія продавця — 17%: зараховується 83% переданих Stars. Виплата — 0,40 грн за фактично отриману Star. Підтверджуй отримання лише після перевірки надходження.</div>'+sellSummary+starSellRows+(starSellReviews?'<h4 style="margin:14px 0 8px">Відгуки продавців</h4>'+starSellReviews:'')+'</div><div class="admin-section"><h3>11 · Очищення тестових даних</h3><div class="admin-muted">Видалити всі замовлення, квитанції та платіжні рахунки. Відгуки, їхні номери, користувачі, каталог і налаштування залишаться.</div><button class="admin-action" style="background:#8d3030" data-admin-reset-purchases>Очистити тестові замовлення та статистику</button></div></div>';
+ return head("Адмін-панель")+'<div class="admin-wrap"><div class="admin-section"><div class="admin-item-head"><h3>01 · Фінансова статистика</h3><button class="admin-action ghost" style="width:auto" data-admin-refresh>Оновити</button></div>'+period+'<div class="admin-stats">'+statHtml+'</div><div class="admin-muted">Чистий заробіток = оборот мінус собівартість товарів. Для товарів із невказаною закупівлею цифра може бути завищена.</div></div>'+'<div class="admin-section"><h3>02 · Прибуток за послугами</h3><div class="admin-muted">Монтаж і буст не потребують закупівлі товару: собівартість рахується як 0 грн, а чистий прибуток дорівнює сумі замовлення. Якщо для послуги є витрати — вони враховуються з картки замовлення.</div>'+serviceRows+'</div>'+techPanel+categoryPanel+'<div class="admin-section"><h3>04 · Собівартість і закупівлі</h3><div class="admin-muted">Початкові значення: Stars — 0,70 грн за 1 Star; Gram — 48 грн за 1 Gram; Premium — на 35 грн дешевше за 1 місяць і на 50 грн для інших термінів. Можна змінити будь-коли.</div><div class="admin-fields">'+costs+'</div><button class="admin-action" data-admin-save-costs>Зберегти собівартість</button></div>'+catalog+'<div class="admin-section"><h3>08 · Ціни продажу та налаштування</h3><div class="admin-fields">'+settings+'</div><button class="admin-action" data-admin-save>Зберегти налаштування</button></div><div class="admin-section"><h3>09 · Замовлення за період</h3>'+orders+'</div><div class="admin-section"><h3>10 · Продаж Stars користувачами</h3><div class="admin-muted">Комісія продавця — 17%: зараховується 83% переданих Stars. Виплата — 0,40 грн за фактично отриману Star. Підтверджуй отримання лише після перевірки надходження.</div>'+sellSummary+starSellRows+(starSellReviews?'<h4 style="margin:14px 0 8px">Отзывы продавців</h4>'+starSellReviews:'')+'</div><div class="admin-section"><h3>11 · Очищення тестових даних</h3><div class="admin-muted">Видалити всі замовлення, квитанції та платіжні рахунки. Отзывы, їхні номери, користувачі, каталог і налаштування залишаться.</div><button class="admin-action" style="background:#8d3030" data-admin-reset-purchases>Очистити тестові замовлення та статистику</button></div></div>';
 }
 $("#app").addEventListener("change",e=>{
  if(e.target.matches("#boost-from")){BOOST_FROM=Number(e.target.value);if(BOOST_TO<=BOOST_FROM)BOOST_TO=Math.min(BOOST_FROM+1,BOOST_RANKS.length-1);render();}
@@ -1759,7 +1759,7 @@ $("#app").addEventListener("click",async e=>{
  try{
   if(t.hasAttribute("data-admin-refresh")){ADMIN_DATA=null;loadAdmin();return;}
   if(t.hasAttribute("data-admin-reset-purchases")){
-   if(!confirm("Підтверди очищення всіх тестових замовлень, квитанцій і платіжних рахунків. Відгуки та їхня нумерація залишаться."))return;
+   if(!confirm("Підтверди очищення всіх тестових замовлень, квитанцій і платіжних рахунків. Отзывы та їхня нумерація залишаться."))return;
    const result=await api("/api/admin",{action:"reset_purchase_data"});
    toast("Очищено: "+(result.deleted?.orders||0)+" замовлень. Нумерацію відгуків збережено.");
    ADMIN_DATA=null;loadAdmin("all");return;
@@ -1803,11 +1803,11 @@ function tonView(){
  const sellForm=`<section class="ton-panel ton-sell-panel">
    <div class="ton-panel-head"><span class="ton-symbol sell-symbol">↗</span><div><b>Продати Gram</b><small>Залиште заявку на продаж</small></div><em>SELL</em></div>
    <div class="ton-rate-line"><span>Виплата за 1 Gram</span><b>${fmt(CFG.TON_SELL)} ₴</b></div>
-   <label class="shop-field-label">Скільки Gram продаєте</label>
+   <label class="shop-field-label">Сколько Gram продаёте</label>
    <input class="shop-input" type="number" inputmode="decimal" step="0.01" min="0.25" data-f="sellTon" placeholder="Від 0.25 Gram" value="${esc(FM.sellTon)}">
    <label class="shop-field-label">Картка або банк для виплати</label>
    <input class="shop-input" type="text" data-f="sellDet" placeholder="Реквізити для виплати" autocomplete="off" value="${esc(FM.sellDet)}">
-   <div class="shop-total ton-total"><div><small>Орієнтовно отримаєте</small><b data-calc="sell">${fmt(sell)} ₴</b></div><button class="shop-primary sell-primary" data-act="tonsell">Надіслати →</button></div>
+   <div class="shop-total ton-total"><div><small>Примерно получите</small><b data-calc="sell">${fmt(sell)} ₴</b></div><button class="shop-primary sell-primary" data-act="tonsell">Отправить →</button></div>
   </section>`;
  return head("Gram")+ `<section class="shop-hero ton-hero">
    <div class="shop-kicker">◇ THE OPEN NETWORK</div><div class="shop-hero-title">${tonMode==="buy"?"Купити Gram":"Продати Gram"}</div>
@@ -1854,7 +1854,7 @@ function starsSellView(){
    '<small class="stg '+(x.status==="paid"?"ok":x.status==="cancelled"?"bad":"wait")+'">'+(labels[x.status]||"В обробці")+'</small></div>'+
    '<div class="hr2"><b>'+fmt(x.payout)+' грн</b></div></div>';
   if(x.status==="paid"&&!x.reviewed){
-   html+='<div class="box" style="margin-top:8px"><b>Залиште відгук про угоду #'+x.ticket_id+'</b>'+
+   html+='<div class="box" style="margin-top:8px"><b>Оставьте отзыв про угоду #'+x.ticket_id+'</b>'+
     '<select data-f="starsSellRating"><option value="5">★★★★★ · 5</option><option value="4">★★★★☆ · 4</option><option value="3">★★★☆☆ · 3</option><option value="2">★★☆☆☆ · 2</option><option value="1">★☆☆☆☆ · 1</option></select>'+
     '<textarea data-f="starsSellComment" rows="3" maxlength="500" placeholder="Як пройшла угода?">'+esc(FM.starsSellComment||"")+'</textarea>'+
     '<button class="cta" data-act="starsellreview" data-request-id="'+x.id+'">Надіслати відгук</button></div>';
@@ -1867,14 +1867,14 @@ function helpView(){
  if(TICK===null) loadTickets();
  const list=Array.isArray(TICK)&&TICK.length?TICK.map(t=>`<div class="tk"><div class="tkh"><b>${esc(t.k)} №${t.id}</b><span class="stg ${t.reply?"ok":"wait"}">${esc(t.s)}</span></div>
   <div class="tkt">${esc(t.text)}</div>${t.reply?`<div class="tkr"><small>Відповідь підтримки</small>${esc(t.reply)}</div>`:""}<small class="tkd">${esc(t.d)}</small></div>`).join(""):"";
- return head("Підтримка")+`<div class="box"><div class="lbl">Опишіть питання — відповідь прийде в чат з ботом і сюди</div>
+ return head("Поддержка")+`<div class="box"><div class="lbl">Опишіть питання — відповідь прийде в чат з ботом і сюди</div>
  <textarea data-f="sup" rows="5" maxlength="1500" placeholder="Ваше питання або проблема">${esc(FM.sup)}</textarea>
  <button class="cta" data-act="support">Надіслати</button></div>
  ${list?`<div class="box"><div class="lbl">Мої звернення</div>${list}</div>`:""}`;
 }
 function reviewsView(){
  if(REV===null) loadReviews();
- let h=head("Відгуки");
+ let h=head("Отзывы");
  if(REV&&REV.url) h+=`<button class="cta alt" data-ext="${esc(REV.url)}" style="margin:0 0 12px">Усі відгуки в каналі</button>`;
  if(REV==="load"||REV===null) return h+`<div class="box"><div class="lbl">Завантаження…</div></div>`;
  if(REV==="err"||!REV.items.length) h+=`<div class="empty">Відгуків поки немає.</div>`;
@@ -1909,7 +1909,7 @@ $("#app").addEventListener("click",e=>{
  else if(a==="starsellreview"){const requestId=Number(t.dataset.requestId),rating=Number(FM.starsSellRating),comment=String(FM.starsSellComment||"").trim();if(!requestId||comment.length<3)return toast("Напишіть відгук мінімум 3 символи.");api("/api/stars-sell/review",{request_id:requestId,rating,comment}).then(()=>{toast("Дякуємо за відгук!");FM.starsSellComment="";SELL_STATE=null;loadStarsSell()}).catch(err=>toast(err.message));}
  else if(a==="support") sendReq({kind:"support",text:FM.sup},"Звернення надіслано ✅",()=>{FM.sup="";TICK=null;render()});
 });
-/* ======== Заробіток (літня сторінка), баланс, вивід, продаж NFT, повідомлення ======== */
+/* ======== Заработок (літня сторінка), баланс, вивід, продаж NFT, повідомлення ======== */
 let EARN=null, NFTM=null; const FE={wd:""};
 function surfScene(){
  return `<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" class="surf">
@@ -1942,12 +1942,12 @@ function surfScene(){
 const SMILE='<span class="stx">⭐</span>';
 function earnView(){
  if(EARN===null) loadEarn();
- const head2=`<div class="earn-intro"><div class="earn-intro-icon">↗</div><div><b>${esc(UI.ref_title||"Заробіток")}</b><span>Запрошуй друзів — отримуй Stars</span></div><strong>⭐</strong></div>`;
- if(EARN==="load"||EARN===null) return head("Заробіток")+head2+`<div class="box"><div class="lbl">Завантаження…</div></div>`;
- if(EARN==="err") return head("Заробіток")+head2+`<div class="box"><div class="lbl">Заробіток доступний лише при відкритті через Telegram.</div></div>`;
+ const head2=`<div class="earn-intro"><div class="earn-intro-icon">↗</div><div><b>${esc(UI.ref_title||"Заработок")}</b><span>Приглашайте друзей — получайте Stars</span></div><strong>⭐</strong></div>`;
+ if(EARN==="load"||EARN===null) return head("Заработок")+head2+`<div class="box"><div class="lbl">Завантаження…</div></div>`;
+ if(EARN==="err") return head("Заработок")+head2+`<div class="box"><div class="lbl">Заработок доступний лише при відкритті через Telegram.</div></div>`;
  const E=EARN, pc=Math.min(100,Math.round(E.have*100/E.goal));
  const ok=(c,t)=>`<li class="${c?"ok":""}"><i>${c?"✓":"•"}</i><span>${t}</span></li>`;
- return head("Заробіток")+head2+`
+ return head("Заработок")+head2+`
  <div class="box ear"><div class="lbl">Твоя ціль</div>
   <div class="goal"><b>Запроси ${E.goal} друзів</b><span>отримай ${E.reward} ⭐</span></div>
   <div class="cnt"><b>${E.have}</b><span> / ${E.goal}</span></div>
@@ -1981,13 +1981,13 @@ function nftSellView(){
 }
 const stg=(t,tone)=>`<span class="stg ${tone}">${esc(t)}</span>`;
 function profBlock(){
- if(PROF==="load"||PROF===null) return `<div class="box"><div class="lbl">Завантаження історії…</div></div>`;
- if(PROF==="err") return `<div class="box"><div class="lbl">Історію покупок видно лише при відкритті через Telegram.</div></div>`;
+ if(PROF==="load"||PROF===null) return `<div class="box"><div class="lbl">Загрузка истории…</div></div>`;
+ if(PROF==="err") return `<div class="box"><div class="lbl">История покупок доступна только при открытии через Telegram.</div></div>`;
  const P=PROF, st=(n,l)=>`<div class="stt"><b>${n}</b><span>${l}</span></div>`;
  const inbox=P.inbox&&P.inbox.length?`<div class="box"><div class="lbl">Повідомлення від магазину</div>${P.inbox.map(m=>`<div class="tk"><div class="tkt">${esc(m.t)}</div><small class="tkd">${esc(m.d)}</small></div>`).join("")}</div>`:"";
  const nf=NFTM&&NFTM.items&&NFTM.items.length?`<div class="box"><div class="lbl">Мої NFT на продаж</div>${NFTM.items.map(n=>`<div class="tk"><div class="tkh"><b>Лот №${n.id}</b>${stg(n.s,n.tone)}</div><div class="tkt">${esc(n.link)}</div>${n.description?'<div class="tkt">'+esc(n.description)+'</div>':""}<small class="tkd">${fmt(n.p)} грн · ${esc(n.d)}</small>
    ${n.st==="awaiting_transfer"?`<div class="tkr" style="background:rgba(148,32,255,.12);border-color:rgba(148,32,255,.4)"><small style="color:#a23dff">Передайте цей NFT адміну: ${esc(NFTM.to)}</small>Після передачі натисніть кнопку:<button class="cta" style="margin-top:8px" data-nsent="${n.id}">Я передав NFT</button></div>`:""}</div>`).join("")}</div>`:"";
- const hist=P.history.length?P.history.map(h=>`<div class="hrow"><div><b>${esc(h.t)} · ${esc(h.q)}</b><small>№${h.id} · ${esc(h.d)}</small></div><div class="hr2"><b>${h.a?fmt(h.a)+" грн":"—"}</b>${stg(h.s,h.tone)}</div></div>`).join(""):`<div class="lbl" style="margin:0">Покупок поки немає</div>`;
+ const hist=P.history.length?P.history.map(h=>`<div class="hrow"><div><b>${esc(h.t)} · ${esc(h.q)}</b><small>№${h.id} · ${esc(h.d)}</small></div><div class="hr2"><b>${h.a?fmt(h.a)+" грн":"—"}</b>${stg(h.s,h.tone)}</div></div>`).join(""):`<div class="lbl" style="margin:0">Покупок пока нет</div>`;
  return `<div class="stats">${st(fmt(P.spent)+" грн","Витрачено")}${st(P.done,"Виконаних замовлень")}${st(P.active,"В обробці")}${st(P.stars,"Stars куплено")}${st(P.balance+" ⭐","Баланс")}${st(P.invited,"Запрошено друзів")}</div>
  ${inbox}${nf}<div class="box"><div class="lbl">Історія</div>${hist}</div>`;
 }
@@ -1998,7 +1998,7 @@ function loadProfile(){
 }
 function meView(){
  if(PROF===null) loadProfile();
- return head("Профіль")+`<div class="box"><b>${esc(user.first_name||"")}</b><div class="lbl">${user.username?"@"+esc(user.username):""}${PROF&&PROF.since?" · з нами з "+esc(PROF.since):""}</div></div>
+ return head("Профиль")+`<div class="box"><b>${esc(user.first_name||"")}</b><div class="lbl">${user.username?"@"+esc(user.username):""}${PROF&&PROF.since?" · з нами з "+esc(PROF.since):""}</div></div>
  ${profBlock()}`;
 }
 $("#app").addEventListener("input",e=>{ if(e.target.dataset&&e.target.dataset.fw!==undefined) FE.wd=e.target.value; });
@@ -2149,7 +2149,7 @@ async function loadCatalog(){
 
 /* Main page renderer and navigation recovery */
 
-/* ===== Профіль: баланс і кнопка «Вивести» ===== */
+/* ===== Профиль: баланс і кнопка «Вивести» ===== */
 let EARN_ME_LOADING=false;
 function loadEarnMe(){
  if(EARN_ME_LOADING)return;EARN_ME_LOADING=true;EARN="load";
@@ -2322,7 +2322,7 @@ $("#app").addEventListener("click",e=>{
   const service=DESIGN_SERVICES.find(x=>x.id===t.dataset.designSubmit);
   const brief=$("#design-brief")?.value.trim()||"",material=$("#design-material")?.value.trim()||"";
   if(!service)return toast("Послугу не знайдено.");
-  if(brief.length<5)return toast("Опиши, що саме потрібно зробити.");
+  if(brief.length<5)return toast("Опишите, что именно нужно сделать.");
   checkout({kind:"design_service",serviceId:service.id,qty:service.name,t:service.name,p:service.price,brief,material});
  }
  else if(t.dataset.gift){
@@ -2391,19 +2391,19 @@ function showAccessGate(info,errorText){
  }else if(errorText){
   html+='<h2>Не вдалося перевірити доступ</h2><p>'+esc(errorText)+'</p><button class="access-btn" data-access-refresh>Спробувати ще раз</button>';
  }else if(!ACCESS_INFO.subscribed){
-  html+='<h2>Підписка обов’язкова</h2><p>Для користування Waneiru Store підпишіться на всі обов’язкові Telegram-канали, а потім натисніть «Перевірити підписку».</p>';
-  html+=channels.map(c=>'<div class="access-channel"><b>'+esc(c.title)+'</b><a href="'+esc(c.url)+'" data-access-url="'+esc(c.url)+'">Підписатися ↗</a></div>').join("");
-  html+='<button class="access-btn" data-access-refresh>Перевірити підписку</button>';
+  html+='<h2>Обязательная подписка</h2><p>Для користування Waneiru Store підпишіться на всі обов’язкові Telegram-канали, а потім натисніть «Проверить подписку».</p>';
+  html+=channels.map(c=>'<div class="access-channel"><b>'+esc(c.title)+'</b><a href="'+esc(c.url)+'" data-access-url="'+esc(c.url)+'">Подписаться ↗</a></div>').join("");
+  html+='<button class="access-btn" data-access-refresh>Проверить подписку</button>';
  }else if(ACCESS_INFO.review){
   const r=ACCESS_INFO.review;
-  html+='<h2>Залиште відгук</h2><p>Щоб продовжити користуватися застосунком, залиште обов’язковий відгук про завершене замовлення.</p><p><b>'+esc(r.item||"Ваше замовлення")+'</b></p>';
+  html+='<h2>Оставьте отзыв</h2><p>Щоб продовжити користуватися застосунком, залиште обов’язковий відгук про завершене замовлення.</p><p><b>'+esc(r.item||"Ваше замовлення")+'</b></p>';
   html+='<div class="access-stars">'+[1,2,3,4,5].map(n=>'<button type="button" data-access-rate="'+n+'" class="'+(ACCESS_RATING===n?"on":"")+'">★</button>').join("")+'</div>';
   html+='<textarea id="access-review-comment" maxlength="500" placeholder="Ваш коментар (від 3 до 500 символів)"></textarea>';
   html+='<input id="access-review-photo" type="file" accept="image/*">';
   html+='<p style="font-size:12px">Додайте фото або скриншот покупки — він буде переданий адміністратору разом із відгуком.</p>';
   html+='<button class="access-btn" data-access-submit>Надіслати відгук</button>';
  }else{
-  html+='<h2>Доступ підтверджено</h2><p>Завантажуємо застосунок…</p>';
+  html+='<h2>Доступ підтверджено</h2><p>Загружаем приложение…</p>';
  }
  html+='</div>';gate.innerHTML=html;gate.classList.add("on");
 }
@@ -2925,7 +2925,7 @@ function csWallet(){
  const s=CS.st,w=s.wallet;
  if(CS.minwd==null){CS.minwd=50;api("/api/earn",{}).then(j=>{CS.minwd=j.min_withdraw||50;if(view==="casino"&&CS.tab==="wallet"&&!document.activeElement.matches("input"))render()}).catch(()=>{})}
  const packs=[50,100,250,500,1000,2500];CS.pk=CS.pk||100;
- return csHdr(GAMES?"Профіль":"Гаманець")+csBar()+`
+ return csHdr(GAMES?"Профиль":"Гаманець")+csBar()+`
  <div class="cs-box"><b>Поповнити баланс</b>
   <div class="cs-note" style="margin:6px 0 10px">Поповнення — зірками з магазину, вони зараховуються на цей баланс після підтвердження оплати.</div>
   <div class="cs-chips">${packs.map(p=>`<button data-cs-pk="${p}" class="${CS.pk===p?"on":""}" style="${CS.pk===p?"outline:2px solid #af5aff":""}">${p} ⭐<br><small>${fmt(p*CFG.STARS_RATE)} ₴</small></button>`).join("")}</div>
@@ -3022,7 +3022,7 @@ var GAMES=/\/games\/?$/.test(location.pathname);
  window.gnavDraw=function(){
   if(view!=="casino"||!CS.st){g.style.display="none";return}
   g.style.display="flex";
-  const T=CS.tab,items=[["hub","🎮","Ігри",["hub","crash","mines","plinko"].includes(T)],["cases","🎁","Кейси",T==="cases"],["friends","👥","Друзі",T==="friends"],["wallet","👤","Профіль",T==="wallet"]];
+  const T=CS.tab,items=[["hub","🎮","Ігри",["hub","crash","mines","plinko"].includes(T)],["cases","🎁","Кейси",T==="cases"],["friends","👥","Друзі",T==="friends"],["wallet","👤","Профиль",T==="wallet"]];
   if(CFG.IS_OWNER)items.push(["admin","⚙️","Адмін",T==="admin"]);
   g.innerHTML=items.map(([k,e,t,on])=>`<button class="${on?"on":""}" data-gn="${k}"><span>${e}</span>${t}</button>`).join("")};
  g.addEventListener("click",e=>{const b=e.target.closest("[data-gn]");if(!b)return;
