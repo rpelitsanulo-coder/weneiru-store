@@ -7387,6 +7387,8 @@ async def _mini_h_review_submit(request):
 
 
 async def _mini_h_config(request):
+    owner_user = mini_check_init(request.query.get("init_data", ""))
+    is_owner_user = bool(owner_user and is_owner(int(owner_user["id"])))
     if not _mini_bot_username["v"]:
         try:
             _mini_bot_username["v"] = (await bot.get_me()).username or ""
@@ -7403,6 +7405,7 @@ async def _mini_h_config(request):
             "orders": True,
             "marathon_on": setting("marathon_on") != "0",
             "casino_on": casino.get_cfg(db)["enabled"],
+            "is_owner": is_owner_user,
         },
         headers={"Cache-Control": "no-store"},
     )
