@@ -1109,6 +1109,7 @@ if(/\/games\/?$/.test(location.pathname)){(function(){var im=document.querySelec
 </div></div>
 <button id="skip" type="button">Пропустити ›</button>
 </div>
+<script>document.getElementById("splash")?.remove();</script>
 <div id="ring"></div><div id="fly"></div><canvas id="snow"></canvas>
 <div id="access-gate" aria-live="polite"></div>
 <div class="wrap" id="app"></div>
@@ -1300,7 +1301,7 @@ function endSplash(){
  setTimeout(()=>{if(!SP.done && $("#splash")) endSplash()},7000);
 })();
 function startSplash(){
- const splash=$("#splash"); if(!splash) return;
+ const splash=$("#splash"); if(!splash) return; splash.remove();SP.done=true;return;
  if(!UI.splash_on){splash.remove();SP.done=true;homeSanta();return}
  splash.classList.remove("wait");
  const skip=$("#skip");
@@ -2409,7 +2410,8 @@ function showAccessGate(info,errorText){
 }
 async function checkAccess(){
  const u=encodeURIComponent(tg?.initData||"");
- const r=await fetch(CFG.API+"/api/access?init_data="+u,{cache:"no-store"});
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),5000);
+ let r;try{r=await fetch(CFG.API+"/api/access?init_data="+u,{cache:"no-store",signal:ac.signal})}finally{clearTimeout(timer)}
  const j=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error(j.error||"Помилка перевірки доступу");
  return j;
