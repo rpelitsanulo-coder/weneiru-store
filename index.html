@@ -2302,7 +2302,7 @@ function render(){
   gifts:giftsView,
   earn:earnView,
    marathon:marathonView,
-   casino:casinoView
+   casino:()=>window.casinoView()
  };
  const page=pages[view]||home;
  app.innerHTML=page();
@@ -2724,7 +2724,7 @@ function csHdr(t){if(GAMES&&(CS.tab==="hub"||(CS.tab==="cases"&&CS.sub==null)))r
 function csBar(){const w=CS.st.wallet;return `<div class="cs-bal"><span class="bl">${stI(26)} <b class="cs-balv">${csN(w.balance)}</b></span><button data-cs="wallet">+ Поповнити</button></div>`}
 const csRar=(p,price)=>{const r=p/price;return r>=10?"#ff4d6a":r>=3?"#ffb020":r>=1?"#a76bff":r>=.5?"#a03bff":"#987db0"};
 function csStar(p,price){return `<div class="sc" style="--rc:${csRar(p,price)}"><div style="width:54%">${tgStar()}</div><b style="font-size:13px;margin-top:-4px">${csN(p)}</b></div>`}
-function casinoView(){
+window.casinoView=function casinoView(){
  if(!CS.st){ if(!CS.loading)csLoad(); return `<div class="tg">`+csHdr("Казино")+(CS.err?`<div class="empty">${esc(CS.err)}<br><br><button class="cs-go" data-cs="retry">Спробувати ще раз</button></div>`:'<div class="empty">Завантаження…</div>')+`</div>`; }
  const c=CS.st.cfg;
  if(!c.enabled&&CS.tab!=="admin")return `<div class="tg">`+csHdr("Казино")+'<div class="empty">Казино тимчасово вимкнено.</div></div>';
