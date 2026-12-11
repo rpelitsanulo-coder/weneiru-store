@@ -1293,6 +1293,12 @@ function endSplash(){
  splash.style.opacity="0";
  setTimeout(()=>{splash.remove();try{render()}catch(e){console.error("WANEIRU post-splash render:",e)}try{homeSanta()}catch(e){console.warn("WANEIRU home animation:",e)}},300);
 }
+// Make the splash skip responsive immediately, even while config/access requests are pending.
+(function(){
+ const skip=$("#skip");
+ if(skip) skip.addEventListener("click",endSplash,{once:false});
+ setTimeout(()=>{if(!SP.done && $("#splash")) endSplash()},7000);
+})();
 function startSplash(){
  const splash=$("#splash"); if(!splash) return;
  if(!UI.splash_on){splash.remove();SP.done=true;homeSanta();return}
