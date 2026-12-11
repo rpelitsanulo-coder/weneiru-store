@@ -2975,12 +2975,16 @@ function csWallet(){
  if(CS.minwd==null){CS.minwd=50;api("/api/earn",{}).then(j=>{CS.minwd=j.min_withdraw||50;if(view==="casino"&&CS.tab==="wallet"&&!document.activeElement.matches("input"))render()}).catch(()=>{})}
  const packs=[1,10,25,50,100,250];CS.pk=CS.pk||1;
  return csHdr(GAMES?"Профиль":"Гаманець")+csBar()+`
+ <div class="cs-box"><b>Купити зірки ⭐</b>
+  <div class="cs-note" style="margin:6px 0 10px">Перейти до звичайної покупки Telegram Stars через магазин. Тут можна купити зірки собі, другу або на баланс.</div>
+  <button class="cs-go" style="width:100%" data-go="stars">Купити зірки</button>
+ </div>
  <div class="cs-box"><b>Поповнити з балансу Telegram ⭐</b>
   <div class="cs-note" style="margin:6px 0 10px">Оплата справжніми Telegram Stars безпосередньо з вашого балансу Telegram. Мінімум — 1 ⭐. Після успішної оплати зірки автоматично зарахуються на баланс казино.</div>
   <div class="cs-chips">${[1,10,25,50,100,250].map(p=>`<button data-cs-pk="${p}" class="${CS.pk===p?"on":""}" style="${CS.pk===p?"outline:2px solid #af5aff":""}">${p} ⭐</button>`).join("")}</div>
   <div class="cs-row"><input class="cs-in" id="cs-pk" type="number" inputmode="numeric" min="1" max="${s.cfg.max_deposit}" step="1" value="${CS.pk||1}" placeholder="Сума від 1 ⭐"><button class="cs-go" style="flex:none;width:auto;padding:12px 18px" data-cs="buyst">Поповнити</button></div>
   <div class="cs-note" style="margin-top:8px">Максимум за одне поповнення: ${csN(s.cfg.max_deposit)} ⭐.</div>
- </div> </div>
+ </div>
  <div class="cs-box"><b>Вивести зірки</b>
   <div class="cs-note" style="margin:6px 0 10px">Вивід такий самий, як у магазині. Мінімум — ${CS.minwd||50} ⭐. Заявку розгляне адміністратор.</div>
   <div class="cs-row"><input class="cs-in" id="cs-wd" type="number" inputmode="numeric" placeholder="Сума, ⭐"><button class="cs-go green" style="flex:none;width:auto;padding:12px 18px" data-cs="wd">Вивести</button></div>
