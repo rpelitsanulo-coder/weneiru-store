@@ -161,21 +161,21 @@ UI_BANNER_KEYS = (
 )
 
 UI_BANNER_TITLES = {
-    "language": "Выбор языка",
-    "welcome": "Стартовое меню",
-    "stars": "Покупка Stars",
-    "ton": "Покупка Gram",
+    "language": "Вибір мови",
+    "welcome": "Стартове меню",
+    "stars": "Купівля Stars",
+    "ton": "Купівля Gram",
     "premium": "Telegram Premium",
-    "withdraw": "Вывод Stars",
-    "sell": "Продажа Stars",
-    "profile": "Профиль",
-    "referrals": "Реферальная программа",
+    "withdraw": "Виведення Stars",
+    "sell": "Продаж Stars",
+    "profile": "Профіль",
+    "referrals": "Реферальна програма",
     "calculator": "Калькулятор",
-    "reviews": "Отзывы",
-    "support": "Поддержка",
+    "reviews": "Відгуки",
+    "support": "Підтримка",
     "nft": "NFT",
-    "tg_accounts": "ТГ аккаунты",
-    "coder": "Услуги разработчика",
+    "tg_accounts": "ТГ акаунти",
+    "coder": "Послуги кодера",
 }
 
 
@@ -3027,8 +3027,9 @@ ALL_CANCEL_LABELS = tuple(label for labels in CANCEL_LABELS.values() for label i
 
 
 def user_language(user_id):
-    # Waneiru Store interface is Russian-only.
-    return "ru"
+    row = db.execute("SELECT language FROM users WHERE id=?", (user_id,)).fetchone()
+    # The interface is Ukrainian only.
+    return "uk"
 
 
 def language_labels(key):
@@ -3054,12 +3055,21 @@ def menu_key_from_text(text, language):
 
 def language_selection_kb():
     b = InlineKeyboardBuilder()
-    b.row(kb_button("🇷🇺 Русский", style="primary", callback_data="language:ru"))
+    b.row(
+        kb_button("🇺🇦 Українська", style="primary", callback_data="language:uk"),
+        kb_button("🇷🇺 Русский", style="primary", callback_data="language:ru"),
+    )
+    b.row(
+        kb_button("🇬🇧 English", style="primary", callback_data="language:en"),
+    )
     return b.as_markup()
 
 
 def language_selection_text():
-    return "✨ <b>Добро пожаловать в Waneiru Store!</b>\\n\\nВыберите нужный раздел ниже 👇"
+    return (
+        "✨ <b>Вітаємо у Waneiru Store!</b>\\n\\n"
+        "Оберіть мову інтерфейсу / Выберите язык интерфейса / Choose your interface language:"
+    )
 
 
 
@@ -3088,7 +3098,7 @@ def welcome_text(language):
             "Choose a section below 👇"
         ),
     }
-    return setting(f"welcome_text:{language}") or texts.get(language, texts["ru"])
+    return setting(f"welcome_text:{language}") or texts.get(language, texts["uk"])
 
 
 def user_row(uid):
