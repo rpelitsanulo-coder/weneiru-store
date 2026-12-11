@@ -3067,7 +3067,7 @@ def language_selection_kb():
 
 def language_selection_text():
     return (
-        "✨ <b>Вітаємо у Waneiru Store!</b>\\n\\n"
+        "✨ <b>Вітаємо у Waneiru Store!</b>\n\n"
         "Оберіть мову інтерфейсу / Выберите язык интерфейса / Choose your interface language:"
     )
 
@@ -3258,9 +3258,15 @@ def review_admin_settings_kb():
         callback_data="adm:reviews:channel",
     ))
     b.row(kb_button(
-        "📝 Черга модерації",
+        "📤 Публікація відгуків",
         emoji_id=MAIN_EMOJI["reviews"],
         style="success",
+        callback_data="adm:reviews:publish_queue",
+    ))
+    b.row(kb_button(
+        "📝 Черга модерації",
+        emoji_id=MAIN_EMOJI["reviews"],
+        style="primary",
         callback_data="adm:reviews:queue",
     ))
     b.row(back_inline("admin:back"))
@@ -4898,9 +4904,11 @@ def admin_menu_kb():
     b.row(kb_button("👥 Користувачі", emoji_id=EMOJI_POOL[3], style="primary", callback_data="adm:users"))
     b.row(kb_button("📢 Розсилка", emoji_id=EMOJI_POOL[16], style="primary", callback_data="adm:broadcast"))
     b.row(kb_button("🧾 Отримання квитанцій", emoji_id=EMOJI_POOL[5], style="primary", callback_data="adm:receipts"))
+    b.row(kb_button("💬 Відгуки", emoji_id=MAIN_EMOJI["reviews"], style="success", callback_data="adm:reviews"))
     b.row(kb_button("🆘 Черга підтримки", emoji_id=MAIN_EMOJI["support"], style="primary", callback_data="adm:support_queue"))
     b.row(kb_button("✏️ Стартове повідомлення та банер", emoji_id=EMOJI_POOL[27], style="primary", callback_data="adm:start_settings"))
     b.row(kb_button("🛠 Технічна перерва: " + ("УВІМКНЕНО" if tech_state()[0] else "вимкнено"), style="danger" if tech_state()[0] else "primary", callback_data="adm:tech"))
+    b.row(kb_button("📢 Обов’язкові підписки", emoji_id=EMOJI_POOL[16], style="primary", callback_data="adm:required_channels"))
     return b.as_markup()
 
 
@@ -11649,7 +11657,7 @@ async def set_review_number(message: Message, state: FSMContext):
     )
 
 
-@dp.callback_query(F.data == "adm:reviews:queue")
+@dp.callback_query(F.data.in_({"adm:reviews:queue", "adm:reviews:publish_queue"}))
 async def adm_review_queue(call: CallbackQuery):
     if call.from_user.id not in ADMIN_IDS:
         await call.answer("Немає доступу.", show_alert=True)
@@ -11669,12 +11677,12 @@ async def adm_review_queue(call: CallbackQuery):
         """SELECT order_id,status,publish_error
            FROM customer_reviews
            WHERE status IN ('pending_moderation','publish_failed')
-           ORDER BY created_at,order_id LIMIT 20"""
+           ORDER BY created_at,order_id"""
     ).fetchall()
     await call.message.answer(
-        f"📝 <b>Черга модерації: {pending_count}</b>\n"
-        "Відгуки надіслані нижче. Якщо список більший за 20, "
-        "повторно відкрийте чергу після обробки цієї сторінки."
+        f"📤 <b>Публікація відгуків: {pending_count}</b>\n"
+        "Нижче показані всі відгуки, які ще очікують перевірки або повторної публікації. "
+        "Порядок — від найстарішого до найновішого. Публікуйте послідовно."
     )
     for review in reviews:
         if review["status"] == "pending_moderation":
