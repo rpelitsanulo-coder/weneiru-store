@@ -7497,13 +7497,29 @@ def marathon_cfg():
         result = json.loads(setting("marathon_result") or "null")
     except Exception:
         result = None
+    try:
+        days = int(setting("marathon_days") or 7)
+    except (TypeError, ValueError):
+        days = 7
+    days = min(90, max(1, days))
+    start_dt = _marathon_dt(start)
+    end_dt = _marathon_dt(end)
+    # Recover invalid legacy date settings without touching user balances or records.
+    if not start_dt:
+        start_dt = datetime.now().replace(microsecond=0)
+        start = start_dt.strftime(MARATHON_FMT)
+        set_setting("marathon_start", start)
+    if not end_dt or end_dt <= start_dt:
+        end_dt = start_dt + timedelta(days=days)
+        end = end_dt.strftime(MARATHON_FMT)
+        set_setting("marathon_end", end)
     return {
         "on": setting("marathon_on") != "0",
         "title": (setting("marathon_title") or "Реферальний марафон").strip()[:60],
-        "start": _marathon_dt(start).strftime(MARATHON_FMT),
-        "end": _marathon_dt(end).strftime(MARATHON_FMT),
+        "start": start_dt.strftime(MARATHON_FMT),
+        "end": end_dt.strftime(MARATHON_FMT),
         "prizes": prizes,
-        "days": min(90, max(1, int(setting("marathon_days") or 7))),
+        "days": days,
         "finished": setting("marathon_finished") == "1",
         "result": result,
     }
