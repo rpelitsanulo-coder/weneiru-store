@@ -1398,8 +1398,8 @@ function home(){
  more.push(bmRow("mini ad-card","Реклама","Від 100 грн · розсилка та канали",BMI.ad,"advertising"));
   const avatar=user.photo_url?`<img class="bm-ava" src="${esc(user.photo_url)}" alt="">`:`<span class="bm-ava bm-ava-fallback">${esc((user.first_name||"W").slice(0,1).toUpperCase())}</span>`;
   const nick=user.username?"@"+esc(user.username):esc(user.first_name||"Користувач");
-  return `<div class="bm-top"><button class="bm-profile" data-me aria-label="Открыть профиль">${avatar}<span class="bm-name"><b>${nick}</b><small>Мой профиль</small></span></button></div>
-<div class="bm-hero"><svg class="bm-hero-svg" viewBox="0 0 1898 829" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Что сегодня покупаем?">
+  return `<div class="bm-top"><button class="bm-profile" data-me aria-label="Відкрити профіль">${avatar}<span class="bm-name"><b>${nick}</b><small>Мій профіль</small></span></button></div>
+<div class="bm-hero"><svg class="bm-hero-svg" viewBox="0 0 1898 829" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Що сьогодні купуємо?">
 <defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ad63ff"/><stop offset=".55" stop-color="#952aff"/><stop offset="1" stop-color="#8716f0"/></linearGradient>
 <filter id="hs" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#1b0030" flood-opacity=".75"/></filter></defs>
 <defs><radialGradient id="hbg1" cx="82%" cy="22%" r="80%"><stop offset="0" stop-color="#903fb8"/><stop offset=".55" stop-color="#2a1647"/><stop offset="1" stop-color="#150b26"/></radialGradient>
@@ -1414,9 +1414,9 @@ function home(){
 <rect x="1310" y="320" width="340" height="330" rx="56" fill="url(#hbag)"/>
 <text x="1480" y="560" text-anchor="middle" font-family="Nunito,Manrope,system-ui,sans-serif" font-weight="900" font-size="215" fill="#ffffff">W</text>
 <g font-family="Nunito,'Arial Rounded MT Bold','SF Pro Rounded',system-ui,sans-serif" font-weight="900" filter="url(#hs)">
-<text x="118" y="312" font-size="182" fill="#ffffff" textLength="947" lengthAdjust="spacingAndGlyphs">Что сегодня</text>
-<text x="124" y="468" font-size="190" fill="url(#hb)" textLength="850" lengthAdjust="spacingAndGlyphs">покупаем?</text></g>
-<text x="397" y="572" font-family="Nunito,'Arial Rounded MT Bold',system-ui,sans-serif" font-weight="800" font-size="80" fill="#d8a9ff" textLength="533" lengthAdjust="spacingAndGlyphs">Выберите раздел ↓</text>
+<text x="118" y="312" font-size="182" fill="#ffffff" textLength="947" lengthAdjust="spacingAndGlyphs">Що сьогодні</text>
+<text x="124" y="468" font-size="190" fill="url(#hb)" textLength="850" lengthAdjust="spacingAndGlyphs">купуємо?</text></g>
+<text x="397" y="572" font-family="Nunito,'Arial Rounded MT Bold',system-ui,sans-serif" font-weight="800" font-size="80" fill="#d8a9ff" textLength="533" lengthAdjust="spacingAndGlyphs">Обери розділ ↓</text>
 </svg></div>
  <div class="bm-list">${rows.join("")}</div>
  ${duo.length?`<div class="bm-duo" style="margin-top:14px">${duo.join("")}</div>`:""}
@@ -1620,7 +1620,7 @@ function designView(){
  return head("Дизайн та монтаж")+ `
   <section class="shop-hero" style="margin-bottom:14px">
    <div class="shop-kicker">WANEIRU DIGITAL SERVICES</div>
-   <div class="shop-hero-title">Ваша идея — наш дизайн ✦</div>
+   <div class="shop-hero-title">Твоя ідея — наш дизайн ✦</div>
    <p>Обери послугу, опиши завдання та додай матеріали. Після оплати ми підготуємо результат і надішлемо його тобі прямо в Telegram.</p>
    <div class="shop-rate">Готовий результат у чаті бота · Ручна перевірка кожного замовлення</div>
   </section>
@@ -1652,11 +1652,11 @@ function loadProfile(){
 }
 function profBlock(){
  if(PROF==="load"||PROF===null) return `<div class="box"><div class="lbl">Загрузка истории…</div></div>`;
- if(PROF==="err") return `<div class="box"><div class="lbl">История покупок доступна только при открытии через Telegram.</div></div>`;
+ if(PROF==="err") return `<div class="box"><div class="lbl">Історія покупок доступна только при открытии через Telegram.</div></div>`;
  const P=PROF, st=(n,l)=>`<div class="stt"><b>${n}</b><span>${l}</span></div>`;
  const hist=P.history.length?P.history.map(h=>`<div class="hrow"><div><b>${esc(h.t)} · ${esc(h.q)}</b><small>№${h.id} · ${esc(h.d)}</small></div><div class="hr2"><b>${h.a?fmt(h.a)+" грн":"—"}</b><span class="stg ${h.tone}">${esc(h.s)}</span></div></div>`).join(""):`<div class="lbl" style="margin:0">Покупок пока нет</div>`;
  return `<div class="stats">${st(fmt(P.spent)+" грн","Витрачено")}${st(P.done,"Виконаних замовлень")}${st(P.active,"В обробці")}${st(P.stars,"Stars куплено")}${st(fmt(P.avg)+" грн","Середній чек")}${st(P.invited,"Запрошено друзів")}</div>
- <div class="box"><div class="lbl">История покупок</div>${hist}</div>`;
+ <div class="box"><div class="lbl">Історія покупок</div>${hist}</div>`;
 }
 
 function advertisingView(){
@@ -1676,7 +1676,7 @@ function meView(){
  '<section class="profile-hero"><div class="profile-identity"><div class="profile-avatar">'+avatar+'</div><div class="profile-who"><b>'+esc(user.first_name||"Користувач")+'</b><span>'+uname+'</span><small>ID '+esc(uid)+'</small>'+since+'</div></div></section>'+
  '<div class="profile-section-title">Статистика</div>'+profBlock()+
  '<section class="profile-support"><div class="profile-support-icon">?</div><div class="profile-support-copy"><b>Нужна помощь?</b><span>Поддержка, статусы заказов и полезная информация</span></div><button class="profile-support-btn" data-go="help">›</button></section>'+
- '<div class="profile-footnote">WANEIRU STORE · История покупок і замовлень</div>';
+ '<div class="profile-footnote">WANEIRU STORE · Історія покупок і замовлень</div>';
 }
 $("#app").addEventListener("input",e=>{
  if(e.target.id==="sn"){stars=Math.max(0,+e.target.value||0);$("#sp").textContent=fmt(stars*CFG.STARS_RATE)+" ₴"}
@@ -1983,7 +1983,7 @@ function nftSellView(){
 const stg=(t,tone)=>`<span class="stg ${tone}">${esc(t)}</span>`;
 function profBlock(){
  if(PROF==="load"||PROF===null) return `<div class="box"><div class="lbl">Загрузка истории…</div></div>`;
- if(PROF==="err") return `<div class="box"><div class="lbl">История покупок доступна только при открытии через Telegram.</div></div>`;
+ if(PROF==="err") return `<div class="box"><div class="lbl">Історія покупок доступна только при открытии через Telegram.</div></div>`;
  const P=PROF, st=(n,l)=>`<div class="stt"><b>${n}</b><span>${l}</span></div>`;
  const inbox=P.inbox&&P.inbox.length?`<div class="box"><div class="lbl">Повідомлення від магазину</div>${P.inbox.map(m=>`<div class="tk"><div class="tkt">${esc(m.t)}</div><small class="tkd">${esc(m.d)}</small></div>`).join("")}</div>`:"";
  const nf=NFTM&&NFTM.items&&NFTM.items.length?`<div class="box"><div class="lbl">Мої NFT на продаж</div>${NFTM.items.map(n=>`<div class="tk"><div class="tkh"><b>Лот №${n.id}</b>${stg(n.s,n.tone)}</div><div class="tkt">${esc(n.link)}</div>${n.description?'<div class="tkt">'+esc(n.description)+'</div>':""}<small class="tkd">${fmt(n.p)} грн · ${esc(n.d)}</small>
@@ -2392,9 +2392,9 @@ function showAccessGate(info,errorText){
  }else if(errorText){
   html+='<h2>Не вдалося перевірити доступ</h2><p>'+esc(errorText)+'</p><button class="access-btn" data-access-refresh>Спробувати ще раз</button>';
  }else if(!ACCESS_INFO.subscribed){
-  html+='<h2>Обязательная подписка</h2><p>Для користування Waneiru Store підпишіться на всі обов’язкові Telegram-канали, а потім натисніть «Проверить подписку».</p>';
+  html+='<h2>Підписка обов’язкова</h2><p>Для користування Waneiru Store підпишіться на всі обов’язкові Telegram-канали, а потім натисніть «Перевірити підписку».</p>';
   html+=channels.map(c=>'<div class="access-channel"><b>'+esc(c.title)+'</b><a href="'+esc(c.url)+'" data-access-url="'+esc(c.url)+'">Подписаться ↗</a></div>').join("");
-  html+='<button class="access-btn" data-access-refresh>Проверить подписку</button>';
+  html+='<button class="access-btn" data-access-refresh>Перевірити підписку</button>';
  }else if(ACCESS_INFO.review){
   const r=ACCESS_INFO.review;
   html+='<h2>Оставьте отзыв</h2><p>Щоб продовжити користуватися застосунком, залиште обов’язковий відгук про завершене замовлення.</p><p><b>'+esc(r.item||"Ваше замовлення")+'</b></p>';
