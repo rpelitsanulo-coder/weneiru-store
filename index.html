@@ -1392,7 +1392,7 @@ function home(){
  const more=[];
  if(cats.design!==false) more.push(bmRow("mini","Дизайн та монтаж","Прев'ю, відео, аватарки",IC.design,"design"));
  if(cats.boost!==false) more.push(bmRow("mini","Буст Standoff 2","Підвищення звання",'<img src="https://axlebolt.com/axlebolt/images/so2.svg" alt="Standoff 2">',"boost"));
- if(false)more.unshift(bmRow("mini","Казино","Краш · Міни · Плінко · Кейси",'<span style="font-size:34px;line-height:1">🎰</span>',"casino"));
+ more.unshift(bmRow("mini","Казино","Краш · Міни · Плінко · Кейси",'<span style="font-size:34px;line-height:1">🎰</span>',"casino"));
  more.push(bmRow("mini","Продай свої зірки","Stars на гривні · від 300",BMI.star,"starssell"));
  if(UI.c4_on&&cats.coder) more.push(bmRow("mini",br(UI.c4_title),esc(UI.c4_sub),IC.code,"code"));
  more.push(bmRow("mini ad-card","Реклама","Від 100 грн · розсилка та канали",BMI.ad,"advertising"));
@@ -2739,7 +2739,7 @@ function csHub(){
  const _pl=csSkinPool(),rs=_pl[Math.floor(Math.random()*_pl.length)];
  const anyCase=c.cases.some(x=>x.enabled);
  const row=(k,cls,t,p,art,strip,on)=>`<div class="grow ${cls} ${on?"":"cs-off"}" data-cs="${k}"><div class="gh"><div><h4>${t}</h4><p>${on?p:"Вимкнено"}</p></div>${art}</div>${strip}</div>`;
- return csHdr(GAMES?"Ігри":"Казино")+csBar()+
+ return csHdr("Казино")+csBar()+
   row("crash","g-rk","Ракета","Забери виграш до вибуху",`<div class="rkm" style="width:120px;height:120px;flex:0 0 120px">${csSkinHtml(rs)}</div>`,mix(GIFTS.slice(0,10)),c.crash.enabled)+
   row("mines","g-mn","Mines","Обходь міни, примножуй ставку",`<div style="width:100px;height:100px;flex:0 0 100px;border-radius:20px;background:linear-gradient(180deg,#5af0a3,#13a561);box-shadow:inset 0 3px 0 #fff9,0 5px 0 #0c6b3d;display:grid;place-items:center;padding:10px">${gimg(GIFTS[3],"bobi")}</div>`,mix(GIFTS.slice(10,20)),c.mines.enabled)+
   row("plinko","g-cn","Плінко","Кулька і множники",`<div style="width:100px;height:100px;flex:0 0 100px;display:grid;place-items:center"><div style="width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#e69a0c);display:grid;place-items:center;box-shadow:0 8px 20px #0005,inset 0 0 0 4px #ffffff55"><div style="width:54px;height:54px">${tgStar()}</div></div></div>`,mix(GIFTS.slice(20,30)),c.plinko.enabled)+
@@ -3041,7 +3041,7 @@ var GAMES=/\/games\/?$/.test(location.pathname);
  window.gnavDraw=function(){
   if(view!=="casino"||!CS.st){g.style.display="none";return}
   g.style.display="flex";
-  const T=CS.tab,items=[["hub","🎮","Ігри",["hub","crash","mines","plinko"].includes(T)],["cases","🎁","Кейси",T==="cases"],["friends","👥","Друзі",T==="friends"],["wallet","👤","Профиль",T==="wallet"]];
+  const T=CS.tab,items=[["hub","🎰","Казино",["hub","crash","mines","plinko"].includes(T)],["cases","🎁","Кейси",T==="cases"],["friends","👥","Друзі",T==="friends"],["wallet","👤","Профиль",T==="wallet"]];
   if(CFG.IS_OWNER)items.push(["admin","⚙️","Адмін",T==="admin"]);
   g.innerHTML=items.map(([k,e,t,on])=>`<button class="${on?"on":""}" data-gn="${k}"><span>${e}</span>${t}</button>`).join("")};
  g.addEventListener("click",e=>{const b=e.target.closest("[data-gn]");if(!b)return;
