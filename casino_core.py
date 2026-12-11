@@ -52,7 +52,7 @@ PLINKO_BASE = {
 
 DEFAULT_CFG = {
     "enabled": True,
-    "min_deposit": 10,
+    "min_deposit": 1,
     "max_deposit": 10000,
     "deposit_presets": [25, 50, 100, 250, 500],
     "wager_mult": 1.0,          # скільки разів треба прокрутити поповнення перед переказом на основний баланс
@@ -239,7 +239,7 @@ def sanitize_cfg(raw):
     c = _merge(DEFAULT_CFG, raw if isinstance(raw, dict) else {})
     out = {}
     out["enabled"] = bool(c["enabled"])
-    out["min_deposit"] = _num(c["min_deposit"], 1, 100000, 10)
+    out["min_deposit"] = 1
     out["max_deposit"] = max(out["min_deposit"], _num(c["max_deposit"], 1, 100000, 10000))
     presets = c.get("deposit_presets") if isinstance(c.get("deposit_presets"), list) else DEFAULT_CFG["deposit_presets"]
     out["deposit_presets"] = [p for p in (_num(x, 1, 100000, 0) for x in presets[:8]) if p > 0] or [25, 50, 100]
