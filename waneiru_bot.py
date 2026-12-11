@@ -17477,8 +17477,8 @@ async def _casino_h(request):
                 amount = int(body.get("amount"))
             except (TypeError, ValueError):
                 return _mini_err("Введіть ціле число")
-            if amount < cfg["min_deposit"] or amount > cfg["max_deposit"]:
-                return _mini_err(f"Поповнення від {cfg['min_deposit']} до {cfg['max_deposit']} ⭐")
+            if amount < 1 or amount > cfg["max_deposit"]:
+                return _mini_err(f"Поповнення від 1 до {cfg['max_deposit']} ⭐")
             link = await bot.create_invoice_link(
                 title="Поповнення гри",
                 description=f"Поповнення ігрового балансу на {amount} ⭐",
