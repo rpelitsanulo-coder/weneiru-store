@@ -2454,7 +2454,7 @@ document.addEventListener("click",async e=>{
  const configTask=(async()=>{
   try{
    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),2500);
-   try{const r=await fetch(CFG.API+"/api/config",{signal:ac.signal,cache:"no-store"});if(r.ok)return await r.json();}
+   try{const r=await fetch(CFG.API+"/api/config?init_data="+encodeURIComponent(tg?.initData||""),{signal:ac.signal,cache:"no-store"});if(r.ok)return await r.json();}
    finally{clearTimeout(to)}
   }catch(e){console.warn("WANEIRU config:",e)}
   return null;
@@ -2462,6 +2462,7 @@ document.addEventListener("click",async e=>{
  const accessTask=refreshAccess();
  const [cfgResult]=await Promise.allSettled([configTask,accessTask]);
  const cfg=cfgResult.status==="fulfilled"?cfgResult.value:null;
+ if(cfg&&typeof cfg.is_owner==="boolean")CFG.IS_OWNER=cfg.is_owner;
  if(cfg&&cfg.ui){UI={...DEF,...cfg.ui};if(cfg.bot)CFG.BOT=cfg.bot;if(cfg.support)CFG.SUPPORT=cfg.support;if(cfg.logo)LOGO=cfg.logo;ORDERS=cfg.orders!==false}
  if(cfg&&typeof cfg.marathon_on==="boolean")MAR_ON=cfg.marathon_on;
  if(cfg&&typeof cfg.casino_on==="boolean")CASINO_ON=cfg.casino_on;
