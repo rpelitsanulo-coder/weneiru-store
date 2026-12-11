@@ -2973,7 +2973,7 @@ function csWin(prize,c){
 function csWallet(){
  const s=CS.st,w=s.wallet;
  if(CS.minwd==null){CS.minwd=50;api("/api/earn",{}).then(j=>{CS.minwd=j.min_withdraw||50;if(view==="casino"&&CS.tab==="wallet"&&!document.activeElement.matches("input"))render()}).catch(()=>{})}
- const packs=[50,100,250,500,1000,2500];CS.pk=CS.pk||100;
+ const packs=[1,10,25,50,100,250];CS.pk=CS.pk||1;
  return csHdr(GAMES?"Профиль":"Гаманець")+csBar()+`
  <div class="cs-box"><b>Поповнити з балансу Telegram ⭐</b>
   <div class="cs-note" style="margin:6px 0 10px">Оплата справжніми Telegram Stars безпосередньо з вашого балансу Telegram. Мінімум — 1 ⭐. Після успішної оплати зірки автоматично зарахуються на баланс казино.</div>
