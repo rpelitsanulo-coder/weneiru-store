@@ -2447,15 +2447,31 @@ document.addEventListener("click",async e=>{
   ACCESS_BUSY=false;
  }
 });
+// Глобальное восстановление интерфейса: JS-ошибка больше не оставляет белый экран.
+function bootRecovery(reason){
+ console.error("WANEIRU boot recovery:",reason);
+ const gate=$("#access-gate"),app=$("#app"),navEl=$("#nav");
+ if(gate&&gate.classList.contains("on"))return;
+ if(app){
+  app.style.display="";
+  app.innerHTML='<div class="box" style="margin:24px 0;text-align:center"><b>Не удалось загрузить магазин</b><p class="lbl">Попробуйте открыть приложение ещё раз.</p><button class="cta" id="boot-retry">Перезагрузить</button></div>';
+ }
+ if(navEl)navEl.style.display="none";
+ const splash=$("#splash");if(splash)endSplash();
+}
+window.addEventListener("error",e=>{if(e.error)bootRecovery(e.message||e.error.message||"Ошибка JavaScript")});
+window.addEventListener("unhandledrejection",e=>bootRecovery(e.reason?.message||String(e.reason||"Ошибка загрузки")));
+document.addEventListener("click",e=>{if(e.target.closest("#boot-retry"))location.reload()});
 (async function boot(){
- // Show the app shell immediately while configuration and subscription checks run concurrently.
- $("#app").style.display="";$("#nav").style.display="";
- applyTheme();render();
+ // Стартуем интерфейс сразу, а настройки владельца и доступ проверяем параллельно.
+ try{$("#app").style.display="";$("#nav").style.display="";applyTheme();render()}catch(e){bootRecovery(e.message);return}
  const configTask=(async()=>{
   try{
    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),2500);
-   try{const r=await fetch(CFG.API+"/api/config?init_data="+encodeURIComponent(tg?.initData||""),{signal:ac.signal,cache:"no-store"});if(r.ok)return await r.json();}
-   finally{clearTimeout(to)}
+   try{
+    const r=await fetch(CFG.API+"/api/config?init_data="+encodeURIComponent(tg?.initData||""),{signal:ac.signal,cache:"no-store"});
+    if(r.ok)return await r.json();
+   }finally{clearTimeout(to)}
   }catch(e){console.warn("WANEIRU config:",e)}
   return null;
  })();
@@ -2466,7 +2482,7 @@ document.addEventListener("click",async e=>{
  if(cfg&&cfg.ui){UI={...DEF,...cfg.ui};if(cfg.bot)CFG.BOT=cfg.bot;if(cfg.support)CFG.SUPPORT=cfg.support;if(cfg.logo)LOGO=cfg.logo;ORDERS=cfg.orders!==false}
  if(cfg&&typeof cfg.marathon_on==="boolean")MAR_ON=cfg.marathon_on;
  if(cfg&&typeof cfg.casino_on==="boolean")CASINO_ON=cfg.casino_on;
- applyTheme();render();
+ try{applyTheme();render()}catch(e){bootRecovery(e.message)}
 })();
 
 </script>
